@@ -63,6 +63,7 @@ It can't bring back detail the camera never recorded, fix motion blur or retouch
 * `scripts/look.py` holds the look: correction, color and finish.
 * `scripts/upright.py` finds where the upright lines meet with OpenCV and builds the straightening.
 * `scripts/run.py` runs all of it on a folder.
+* `scripts/check.py` confirms every photo came out whole, so an automation can fail when one didn't.
 * `scripts/make_cube.py` writes the `.cube` preset.
 
 ## License

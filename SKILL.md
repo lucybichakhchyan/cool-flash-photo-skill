@@ -42,6 +42,8 @@ When a folder has a RAW file and a JPG of the same shot, the RAW file is used, b
 * `settings.json`: what was done to each photo (straightening, crop, quality score).
 * The printed summary: how many photos were straightened and which ones look blurry or empty.
 
+To confirm a run came out whole, `python3 <skill>/scripts/check.py "<folder>"` checks that every photo has an edited JPG that opens, a crop bigger than half the frame and no empty corners. It exits with code 1 and lists each problem when one fails.
+
 Tell them which photos were flagged as blurry and let them decide. Don't delete or move photos.
 
 Before saying the straightening is right, look at the photos yourself. Draw a few vertical lines over thumbnails of the straightened ones and check that walls and doors run along them. Only the person's eye is the final check, so ask them to look too.
