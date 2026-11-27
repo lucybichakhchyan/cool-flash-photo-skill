@@ -1,0 +1,70 @@
+# Cool flash: a photo editing skill for Claude
+
+I wanted my Instagram photos to look like one series, so I built this skill with Claude. It edits a whole folder of photos in the same look, straightens them, crops around the people and flags the blurry ones.
+
+The look is cool and modern, like on camera flash at a party: deep blacks, teal blue shadows, natural skin and nothing overexposed. Faces keep their own color, so people never look red or blue.
+
+Everything runs on your Mac. Your photos never leave your computer.
+
+## What it does
+
+* Opens RAW files (Sony, Canon, Nikon, Fujifilm and any camera macOS supports) and iPhone JPG or HEIC.
+* Corrects white balance and brightness, so every photo in the set matches.
+* Keeps highlights from blowing out.
+* Applies the Cool flash color.
+* Straightens photos from their walls, doors and cabinets, the way Lightroom's Upright does.
+* Crops around the people and keeps each photo vertical or horizontal as it was shot.
+* Sharpens, adds fine grain, and saves full size JPGs at quality 95.
+* Makes a contact sheet of the whole set and flags photos that look blurry or empty.
+* Includes a `.cube` preset with the same color for Lightroom, VSCO, CapCut or DaVinci Resolve.
+
+## Install
+
+You need a Mac with the Xcode command line tools and Python 3.
+
+```bash
+xcode-select --install
+pip3 install numpy pillow opencv-python-headless
+git clone https://github.com/lucybichakhchyan/cool-flash-photo-skill ~/.claude/skills/photo-style
+```
+
+Then ask Claude Code to edit a folder of photos, for example: "Edit the photos in ~/Desktop/Party in my photo style."
+
+You can also run it yourself:
+
+```bash
+python3 ~/.claude/skills/photo-style/scripts/run.py ~/Desktop/Party
+```
+
+The edited photos go to `~/Desktop/Party/Cool flash`. Your originals are never changed.
+
+## Fixing one photo
+
+Each run writes a `settings.json` next to the photos. To change one photo, add a setting to its entry and run again with `--only`:
+
+```json
+"DSC01806": { "turn": 2.5 }
+"DSC01823": { "no_straighten": true }
+"DSC01791": { "crop": [0.5, 0.45, 0.8] }
+```
+
+```bash
+python3 ~/.claude/skills/photo-style/scripts/run.py ~/Desktop/Party --only DSC01806
+```
+
+## What it can't do
+
+It can't bring back detail the camera never recorded, fix motion blur or retouch skin. Photos without straight upright lines in them, like a table shot from above, stay as shot, because a wrong turn looks worse than none.
+
+## How it works
+
+* `scripts/render.swift` opens photos with Apple's Core Image RAW engine.
+* `scripts/analyze.swift` finds faces, the main subject and a quality score with Apple Vision.
+* `scripts/look.py` holds the look: correction, color and finish.
+* `scripts/upright.py` finds where the upright lines meet with OpenCV and builds the straightening.
+* `scripts/run.py` runs all of it on a folder.
+* `scripts/make_cube.py` writes the `.cube` preset.
+
+## License
+
+MIT

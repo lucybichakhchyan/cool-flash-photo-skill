@@ -1,0 +1,5 @@
+scripts/render
+scripts/analyze
+__pycache__/
+*.pyc
+.DS_Store
