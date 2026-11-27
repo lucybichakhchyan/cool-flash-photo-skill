@@ -6,6 +6,22 @@ The look is cool and modern, like on camera flash at a party: deep blacks, teal 
 
 Everything runs on your Mac. Your photos never leave your computer.
 
+## Examples
+
+Each example shows the camera's own processing next to the Cool flash result.
+
+![Eight photos of two cats, the camera's own processing on top and Cool flash below](examples/cats.jpg)
+
+The cat photos keep the look in motion blur and flash glare too. Their crops were set by hand, and the color and finish come from the skill.
+
+The next three come straight from the skill, with nothing changed by hand.
+
+![A cat on a chair by louvered doors, straightened so the doors stand upright](examples/cat-by-the-doors.jpg)
+
+![A dinner table set for Thanksgiving, straightened from the walls and picture frames](examples/dinner-table.jpg)
+
+![A Thanksgiving table full of food, shot from above and left as shot](examples/thanksgiving-food.jpg)
+
 ## What it does
 
 * Opens RAW files (Sony, Canon, Nikon, Fujifilm and any camera macOS supports) and iPhone JPG or HEIC.

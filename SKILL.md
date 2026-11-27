@@ -72,6 +72,10 @@ Hand settings stay in `settings.json`, so later runs keep them.
 
 `assets/Cool flash.cube` holds the look's color so it can be used in Lightroom, VSCO, CapCut, DaVinci Resolve or a phone editor, for example on iPhone photos or reels. `scripts/make_cube.py` rebuilds it after the color in `look.py` changes. A preset file can only hold color, so per photo brightness, sharpening, grain, straightening and crops still need `run.py`.
 
+## Examples
+
+`examples/` shows before and after photos: the camera's own processing next to this skill's result. `cats.jpg` holds the person's favorites. Look at them to know the target before changing the look, and to compare a new version against.
+
 ## What it can't do
 
 * Bring back detail the camera never recorded, like a face lit pure white by the flash.
