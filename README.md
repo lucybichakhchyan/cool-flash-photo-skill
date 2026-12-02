@@ -1,8 +1,10 @@
-# Cool flash: a photo editing skill for Claude
+# Cool flash and Natural: a photo editing skill for Claude
 
-I wanted my Instagram photos to look like one series, so I built this skill with Claude. It edits a whole folder of photos in the same look, straightens them, crops around the people and flags the blurry ones.
+I wanted my Instagram photos to look like one series, so I built this skill with Claude. It edits a whole folder of photos in the same look, straightens them and flags the blurry ones. It has two looks.
 
-The look is cool and modern, like on camera flash at a party: deep blacks, teal blue shadows, natural skin and nothing overexposed. Faces keep their own color, so people never look red or blue.
+**Cool flash** is for people and parties. The look is cool and modern, like on camera flash at a party: deep blacks, teal blue shadows, natural skin and nothing overexposed. Faces keep their own color, so people never look red or blue.
+
+**Natural** is for scenes, when you want the photo at its best with no filter. It keeps every highlight, opens the shadows so the city shows, makes colors pop without looking fake, and sharpens only the real edges.
 
 Everything runs on your Mac. Your photos never leave your computer.
 
@@ -21,6 +23,7 @@ The next three come straight from the skill, with nothing changed by hand.
 ![A dinner table set for Thanksgiving, straightened from the walls and picture frames](examples/dinner-table.jpg)
 
 ![A Thanksgiving table full of food, shot from above and left as shot](examples/thanksgiving-food.jpg)
+
 
 ## What it does
 
@@ -52,7 +55,11 @@ You can also run it yourself:
 python3 ~/.claude/skills/photo-style/scripts/run.py ~/Desktop/Party
 ```
 
-The edited photos go to `~/Desktop/Party/Cool flash`. Your originals are never changed.
+```bash
+python3 ~/.claude/skills/photo-style/scripts/run.py ~/Desktop/Sunrise --look natural
+```
+
+The edited photos go to a `Cool flash` or `Natural` folder next to your photos. Your originals are never changed.
 
 ## Fixing one photo
 
@@ -76,7 +83,8 @@ It can't bring back detail the camera never recorded, fix motion blur or retouch
 
 * `scripts/render.swift` opens photos with Apple's Core Image RAW engine.
 * `scripts/analyze.swift` finds faces, the main subject and a quality score with Apple Vision.
-* `scripts/look.py` holds the look: correction, color and finish.
+* `scripts/look.py` holds the Cool flash look: correction, color and finish.
+* `scripts/natural.py` holds the Natural look: tone, shadows, color, finish and the tower check.
 * `scripts/upright.py` finds where the upright lines meet with OpenCV and builds the straightening.
 * `scripts/run.py` runs all of it on a folder.
 * `scripts/check.py` confirms every photo came out whole, so an automation can fail when one didn't.

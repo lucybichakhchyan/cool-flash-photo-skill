@@ -1,11 +1,16 @@
 ---
 name: photo-style
-description: Edits a folder of photos in one consistent Cool flash look, a cool and modern flash film style with deep blacks, natural skin, no blown highlights and strong sharpening. It also straightens each photo from its walls and doors, crops around the people, flags blurry shots and saves full size JPGs. Use this whenever someone wants to edit, color grade, batch edit, straighten, crop or "make consistent" a set of photos (RAW .ARW, .CR3, .NEF, .DNG files or iPhone JPG and HEIC), wants photos ready for an Instagram carousel or reel, asks for their photo style or preset, or wants a .cube LUT of the look, even if they don't say "skill" or "Cool flash".
+description: Edits a folder of photos in one consistent look and saves full size JPGs. Two looks are built in. Cool flash is a cool and modern flash film style with deep blacks, natural skin, strong sharpening and crops around the people. Natural is the photo at its best with no filter, for scenes like a city sunrise; every highlight is kept, shadows are opened and colors pop without looking fake. Both straighten each photo from its walls, doors and towers and flag blurry shots. Use this whenever someone wants to edit, color grade, batch edit, straighten, crop or "make consistent" a set of photos (RAW .ARW, .CR3, .NEF, .DNG files or iPhone JPG and HEIC), wants photos ready for an Instagram carousel or reel, asks for their photo style or preset, or wants a .cube LUT of the look, even if they don't say "skill" or "Cool flash".
 ---
 
-# Photo style: Cool flash
+# Photo style: Cool flash and Natural
 
-This skill edits a whole set of photos so they look like one series. The look is cool and modern, like on camera flash at a party: deep blacks, teal blue shadows, skin that keeps its natural color, and nothing overexposed. Every photo also gets straightened, cropped around its people and sharpened, and the skill points out the photos that are probably not worth posting.
+This skill edits a whole set of photos so they look like one series, in one of two looks:
+
+* **Cool flash** (the default): for people and parties. Described in the first part of this page.
+* **Natural** (`--look natural`): for scenes, skylines and travel, when the person wants the photo at its best with no filter. Described in its own section further down.
+
+The Cool flash look is cool and modern, like on camera flash at a party: deep blacks, teal blue shadows, skin that keeps its natural color, and nothing overexposed. Every photo also gets straightened, cropped around its people and sharpened, and the skill points out the photos that are probably not worth posting.
 
 Everything runs locally on macOS. Photos never leave the computer.
 
@@ -68,13 +73,35 @@ python3 <skill>/scripts/run.py "<folder>" --only DSC01806 DSC01823
 
 Hand settings stay in `settings.json`, so later runs keep them.
 
+## The Natural look
+
+Run it with `--look natural`. The photos go to a `Natural` folder.
+
+```bash
+python3 <skill>/scripts/run.py "<folder of photos>" --look natural
+```
+
+Use it when the person asks for the best version of a photo, the sharpest or cleanest result, no filter, or a natural edit, and when the photos are scenes rather than people at a party. It was made on a Minneapolis sunrise shot from a high window at ISO 1600 to 4000.
+
+What it does, in `scripts/natural.py`:
+
+1. **Opens RAW files 2 stops dark** with Apple's engine, with strong color noise reduction. If any pixel still clips, it tries 3 and then 4 stops dark, so a bright sky never burns out.
+2. **Brings the brightness back** with a roll off that never clips. Only the very brightest light (the sun, lit clouds) turns paler, as it does to the eye. Without that, a burnt cloud comes back as neon yellow.
+3. **Opens the shadows** with an edge aware lift, like Lightroom's Shadows slider, so dark buildings and streets show. Lifted areas get neutral color, because the sensor's dark areas carry a red or blue cast, and gentle smoothing where noise would show.
+4. **Color:** light vibrance, and reds and oranges eased back about 20%, so a big sunset sky reads as natural rather than intense. The person chose this over true color, which looked too red at full strength.
+5. **Straightens it:** the usual upright lines first, then a fine turn from the tallest tower against the sky. A tapered tower leans inward on both sides by the same amount, so the average of its two sides is the camera's tilt. Straightening is measured on a copy before the shadow lift, where buildings stand out against the sky.
+6. **Keeps the full frame.** Crops are only by hand: trim a building cut off at the edge with a `crop` setting.
+7. **Finishes it** with a little clarity and sharpening on real edges only, then saves at quality 97.
+
+Check the result for these, which went wrong while this look was made: a sky that is too red, black shadows with no detail, a glow along tall buildings, outlines around lit windows, and a turn in the wrong direction.
+
 ## The .cube preset
 
 `assets/Cool flash.cube` holds the look's color so it can be used in Lightroom, VSCO, CapCut, DaVinci Resolve or a phone editor, for example on iPhone photos or reels. `scripts/make_cube.py` rebuilds it after the color in `look.py` changes. A preset file can only hold color, so per photo brightness, sharpening, grain, straightening and crops still need `run.py`.
 
 ## Examples
 
-`examples/` shows before and after photos: the camera's own processing next to this skill's result. `cats.jpg` holds the person's favorites. Look at them to know the target before changing the look, and to compare a new version against.
+`examples/` shows before and after photos: the camera's own processing next to this skill's result. `cats.jpg` holds the person's Cool flash favorites. Look at them to know the target before changing the look, and to compare a new version against.
 
 ## What it can't do
 

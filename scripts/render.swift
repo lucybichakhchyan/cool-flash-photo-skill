@@ -3,7 +3,9 @@
 // -2.5 keeps highlight detail, and look.py brings the brightness back up.
 // JPG, HEIC and PNG open as they are (the exposure value is ignored for them).
 // The photo is turned upright from the camera's rotation tag.
-// Usage: render <photo> <out.bin> <stops>
+// Optional for RAW files: Apple's contrast boost (default 0) and noise reduction for brightness and color
+// (0 to 1; left out means Apple's own choice). The Natural look uses 0, 0.5 and 1.
+// Usage: render <photo> <out.bin> <stops> [boost lumaNR colorNR]
 import Foundation
 import CoreImage
 
@@ -14,7 +16,9 @@ var img: CIImage? = nil
 let plain = ["jpg", "jpeg", "heic", "heif", "png", "tif", "tiff"].contains(inURL.pathExtension.lowercased())
 if !plain, let f = CIRAWFilter(imageURL: inURL) {
   f.exposure = ev
-  f.boostAmount = 0.0
+  f.boostAmount = a.count > 4 ? Float(a[4]) ?? 0 : 0
+  if a.count > 5, let v = Float(a[5]) { f.luminanceNoiseReductionAmount = v }
+  if a.count > 6, let v = Float(a[6]) { f.colorNoiseReductionAmount = v }
   f.isLensCorrectionEnabled = true
   img = f.outputImage
 } else {
