@@ -4,7 +4,7 @@
 // JPG, HEIC and PNG open as they are (the exposure value is ignored for them).
 // The photo is turned upright from the camera's rotation tag.
 // Optional for RAW files: Apple's contrast boost (default 0) and noise reduction for brightness and color
-// (0 to 1; left out means Apple's own choice). The Natural look uses 0, 0.5 and 1.
+// (0 to 1; left out means Apple's own choice). The Natural look uses 0, 0.8 and 1, so noise is cleaned before shadows are lifted.
 // Usage: render <photo> <out.bin> <stops> [boost lumaNR colorNR]
 import Foundation
 import CoreImage

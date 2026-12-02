@@ -85,15 +85,15 @@ Use it when the person asks for the best version of a photo, the sharpest or cle
 
 What it does, in `scripts/natural.py`:
 
-1. **Opens RAW files 2 stops dark** with Apple's engine, with strong color noise reduction. If any pixel still clips, it tries 3 and then 4 stops dark, so a bright sky never burns out.
+1. **Opens RAW files 2 stops dark** with Apple's engine, with strong noise reduction for color and brightness, so noise is cleaned before any shadow is lifted. If any pixel still clips, it tries 3 and then 4 stops dark, so a bright sky never burns out.
 2. **Brings the brightness back** with a roll off that never clips. Only the very brightest light (the sun, lit clouds) turns paler, as it does to the eye. Without that, a burnt cloud comes back as neon yellow.
-3. **Opens the shadows** with an edge aware lift, like Lightroom's Shadows slider, so dark buildings and streets show. Lifted areas get neutral color, because the sensor's dark areas carry a red or blue cast, and gentle smoothing where noise would show.
+3. **Opens the shadows** with an edge aware lift, like Lightroom's Shadows slider, so dark buildings and streets show. Lifted areas get neutral color, because the sensor's dark areas carry a red or blue cast. The lift stops about halfway: at high ISO, lifting more brings up noise, and smoothing that noise afterwards looks like watercolor.
 4. **Color:** light vibrance, and reds and oranges eased back about 20%, so a big sunset sky reads as natural rather than intense. The person chose this over true color, which looked too red at full strength.
-5. **Straightens it:** the usual upright lines first, then a fine turn from the tallest tower against the sky. A tapered tower leans inward on both sides by the same amount, so the average of its two sides is the camera's tilt. Straightening is measured on a copy before the shadow lift, where buildings stand out against the sky.
+5. **Straightens it:** the usual upright lines first, then a fine turn from the tallest tower against the sky. A tapered tower leans inward on both sides by the same amount, so the average of its two sides is the camera's tilt. Straightening is measured on a separate copy with lighter noise reduction and no shadow lift, where building edges read most reliably; the turns changed by up to 2.5 degrees when measured on the final photo.
 6. **Keeps the full frame.** Crops are only by hand: trim a building cut off at the edge with a `crop` setting.
-7. **Finishes it** with a little clarity and sharpening on real edges only, then saves at quality 97.
+7. **Finishes it** with a little clarity and sharpening on real edges only, much less in dark areas, then saves at quality 97.
 
-Check the result for these, which went wrong while this look was made: a sky that is too red, black shadows with no detail, a glow along tall buildings, outlines around lit windows, and a turn in the wrong direction.
+Check the result for these, which went wrong while this look was made: a sky that is too red, black shadows with no detail, a glow along tall buildings, outlines around lit windows, a turn in the wrong direction, and crunchy or blotchy texture at 100% from lifting and sharpening noise. Always compare a few crops at 100% with the previous version before calling a change better.
 
 ## The .cube preset
 

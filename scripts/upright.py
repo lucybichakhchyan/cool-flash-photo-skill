@@ -127,7 +127,7 @@ def warp(img, Hn):
 def best_rect(mask, cx, cy, s_want):
     # Largest frame of the photo's own shape, centerd as close to (cx, cy) as possible, with no empty corners.
     h, w = mask.shape
-    m = cv2.erode(mask, np.ones((5, 5), np.uint8)) > 0
+    m = cv2.erode(mask, np.ones((13, 13), np.uint8)) > 0     # stays 6 pixels inside, clear of the soft border the turn leaves
     def fits(cx, cy, s):
         x0, x1 = (cx - s / 2) * w, (cx + s / 2) * w; y0, y1 = (cy - s / 2) * h, (cy + s / 2) * h
         if x0 < 0 or y0 < 0 or x1 > w or y1 > h: return False

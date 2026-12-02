@@ -28,7 +28,11 @@ for n in names:
     except OSError:
         problems.append(f'{n}: the edited photo does not open'); continue
     if min(a.shape[:2]) < 1000: problems.append(f'{n}: only {a.shape[1]} by {a.shape[0]} pixels')
-    if any(c.max() < 3 for c in (a[:6, :6], a[:6, -6:], a[-6:, :6], a[-6:, -6:])):
+    st = str(settings.get(n, {}).get('straighten', ''))
+    turned = 'turn' in st and not st.startswith('left')
+    # Only a turned photo can have an empty corner. An empty corner is pure black across the patch;
+    # a dark scene at night still has the sensor's faint 1s to 3s.
+    if turned and any(c.max() == 0 for c in (a[:8, :8], a[:8, -8:], a[-8:, :8], a[-8:, -8:])):
         problems.append(f'{n}: an empty corner')
     if 'error' in settings.get(n, {}): problems.append(f"{n}: {settings[n]['error']}")
 for line in problems: print('PROBLEM', line)

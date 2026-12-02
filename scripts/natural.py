@@ -5,7 +5,8 @@
 # Tone: brightness comes back with a roll off that never clips and keeps the sky's color;
 #       only the very brightest light (the sun, lit clouds) turns paler, as it does to the eye.
 # Shadows: dark buildings and streets are opened up with an edge aware lift, like Lightroom's Shadows,
-#       so the city shows without a glow around the skyline; lifted areas get neutral color and gentle smoothing.
+#       so the city shows without a glow around the skyline; lifted areas get neutral color. The lift stops
+#       about halfway: lifting more at high ISO brings up noise, and smoothing that noise looks like watercolor.
 # Color: light vibrance, and reds and oranges eased back about 20% so a big sky reads as natural.
 # Finish: a little clarity, and sharpening on real edges only, so flat sky and dark noise stay smooth.
 # Level: after the usual straightening, the tallest tower against the sky is used to fine tune the turn.
@@ -42,7 +43,7 @@ def ease_warm(x, keep=0.78):
     L = luma(x)[..., None]
     return np.clip(L + (x - L) * (1 - (1 - keep) * w), 0, 1)
 
-def open_shadows(x, amount=1.3, pivot=0.45):
+def open_shadows(x, amount=0.6, pivot=0.45):
     # The brightness map is smoothed along edges, so the bright sky doesn't spill onto the buildings.
     L = np.clip(luma(x), 1e-4, 1)
     h, w = L.shape
@@ -58,35 +59,27 @@ def open_shadows(x, amount=1.3, pivot=0.45):
     out = Y + (out - Y) * (1 - 0.6 * t[..., None])            # lifted shadows lose the sensor's color cast
     return np.clip(out, 0, 1), t
 
-def smooth_shadows(x, t):
-    # Smooths brightness noise only where shadows were lifted most; detail elsewhere stays crisp.
-    y = cv2.cvtColor((np.clip(x, 0, 1) * 255 + 0.5).astype(np.uint8), cv2.COLOR_RGB2YCrCb)
-    d = cv2.fastNlMeansDenoising(y[..., 0], None, h=7, templateWindowSize=5, searchWindowSize=15)
-    k = np.clip(t * 1.2, 0, 1)
-    y[..., 0] = (y[..., 0] * (1 - k) + d * k).astype(np.uint8)
-    return cv2.cvtColor(y, cv2.COLOR_YCrCb2RGB).astype(np.float32) / 255
-
 def base(x, gain=6.0, contrast=0.0):
     # Tone and color before the shadow lift. Straightening is measured on this version,
     # because dark buildings against a bright sky show their edges and the tower most clearly.
     return ease_warm(vibrance(tone(x, gain, contrast)))
 
 def color(x, gain=6.0):
-    x, t = open_shadows(base(x, gain))
-    return smooth_shadows(x, t)
+    return open_shadows(base(x, gain))[0]
 
-def clarity(img8, amount=0.15, radius=24):
+def clarity(img8, amount=0.10, radius=24):
     lab = cv2.cvtColor(img8, cv2.COLOR_RGB2LAB).astype(np.float32)
     L = lab[..., 0]
     lab[..., 0] = np.clip(L + amount * (L - cv2.GaussianBlur(L, (0, 0), radius)), 0, 255)
     return cv2.cvtColor(lab.astype(np.uint8), cv2.COLOR_LAB2RGB)
 
-def sharpen_edges(img8, amount=1.3, radius=0.9, amount2=0.45, radius2=2.0):
-    # Sharpens brightness only, and only where there is a real edge.
+def sharpen_edges(img8, amount=1.1, radius=0.9, amount2=0.35, radius2=2.0):
+    # Sharpens brightness only, and only where there is a real edge. Dark areas get much less,
+    # because there the strongest 'edges' are noise, and sharpening them looks crunchy.
     lab = cv2.cvtColor(img8, cv2.COLOR_RGB2LAB).astype(np.float32)
     L = lab[..., 0]
     edge = cv2.GaussianBlur(np.hypot(cv2.Sobel(L, cv2.CV_32F, 1, 0), cv2.Sobel(L, cv2.CV_32F, 0, 1)), (0, 0), 1.5)
-    mask = np.clip((edge - 6) / 24, 0, 1)
+    mask = np.clip((edge - 10) / 30, 0, 1) * np.clip((L - 15) / 50, 0.15, 1)
     d1 = L - cv2.GaussianBlur(L, (0, 0), radius)
     d2 = L - cv2.GaussianBlur(L, (0, 0), radius2)
     lab[..., 0] = np.clip(L + mask * (amount * d1 + amount2 * d2), 0, 255)

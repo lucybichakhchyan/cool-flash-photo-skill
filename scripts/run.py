@@ -65,23 +65,31 @@ def render(src, binf, look):
     tool = os.path.join(HERE, 'render')
     if look != 'natural':
         r = subprocess.run([tool, src, binf, '-2.5' if raw else '0'], capture_output=True, text=True)
-        return (None, r.stdout.strip() or r.stderr.strip()) if r.returncode else (load(binf), 1.0)
+        return (None, r.stdout.strip() or r.stderr.strip()) if r.returncode else ((load(binf), None), 1.0)
     for ev in ((-2.0, -3.0, -4.0) if raw else (0.0,)):
-        r = subprocess.run([tool, src, binf, str(ev), '0', '0.5', '1.0'], capture_output=True, text=True)
+        r = subprocess.run([tool, src, binf, str(ev), '0', '0.8', '1.0'], capture_output=True, text=True)
         if r.returncode: return None, r.stdout.strip() or r.stderr.strip()
         x = load(binf)
         if (x.max(-1) >= 0.99).mean() < 0.0005: break         # stop at the first exposure where nothing clips
-    return x, (6.0 * 2 ** (-(ev + 2)) if raw else 1.0)
+    gain = 6.0 * 2 ** (-(ev + 2)) if raw else 1.0
+    # A second copy with lighter noise reduction, used only to measure straightening:
+    # the line finder reads building edges best at this setting.
+    xg = x
+    if raw:
+        subprocess.run([tool, src, binf, str(ev), '0', '0.5', '1.0'], capture_output=True, text=True)
+        xg = load(binf)
+    return (x, xg), gain
 
 def one(job):
     src, dst, manual, tmp, look = job
     name = os.path.splitext(os.path.basename(src))[0]
     binf = os.path.join(tmp, name + '.bin'); prev = os.path.join(tmp, name + '.jpg')
-    x, gain = render(src, binf, look)
-    if x is None: return {'name': name, 'error': gain}
+    xs, gain = render(src, binf, look)
+    if xs is None: return {'name': name, 'error': gain}
+    x, xg = xs
     os.remove(binf)
     if look == 'natural':
-        geo = (np.clip(natural.base(x, gain, contrast=0.08), 0, 1) * 255 + 0.5).astype(np.uint8)   # measured for straightening, never saved
+        geo = (np.clip(natural.base(xg, gain, contrast=0.08), 0, 1) * 255 + 0.5).astype(np.uint8)   # measured for straightening, never saved
         x = np.clip(natural.color(x, gain), 0, 1)
     else:
         x = np.clip(color(correct(x)), 0, 1)
