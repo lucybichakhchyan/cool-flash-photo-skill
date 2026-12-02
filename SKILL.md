@@ -101,7 +101,7 @@ Check the result for these, which went wrong while this look was made: a sky tha
 
 ## Examples
 
-`examples/` shows before and after photos: the camera's own processing next to this skill's result. `cats.jpg` holds the person's Cool flash favorites, and  shows the Natural look. Look at them to know the target before changing the look, and to compare a new version against.
+`examples/` shows before and after photos: the camera's own processing next to this skill's result. `cats.jpg` holds the person's Cool flash favorites, and `minneapolis-sunrise.jpg` shows the Natural look. Look at them to know the target before changing the look, and to compare a new version against.
 
 ## What it can't do
 
