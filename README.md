@@ -24,6 +24,10 @@ The next three come straight from the skill, with nothing changed by hand.
 
 ![A Thanksgiving table full of food, shot from above and left as shot](examples/thanksgiving-food.jpg)
 
+The Natural look on a Minneapolis sunrise, straight from the skill. On top, the camera's own processing burns out the brightest sky and leaves the city nearly black. Below, the sky keeps its color, the buildings and streets show, and the tower stands straight.
+
+![Three photos of a Minneapolis sunrise with the Foshay Tower, the camera's own processing on top and the Natural look below](examples/minneapolis-sunrise.jpg)
+
 
 ## What it does
 
